@@ -14,6 +14,11 @@ if [ "$CDILIST" = "" ]; then
 CDILIST="no yes"
 fi
 
+if [ -r "./profile.conf" ]; then
+        source ./profile.conf
+        export REGISTRY_URL USING_BUILDX MY_DOCKER_REGISTRY BUILD_PLATFORM TAG_POSTFIX LATEST_TAG MAVEN_BASE_IMAGE TOMCAT_BASE_IMAGE
+fi
+
 if [ "$PUSH" = "yes" ]; then
 PUSH_OPT="--push --platform ${BUILD_PLATFORM:-local}"
 else
@@ -22,11 +27,6 @@ fi
 
 if [ "$QUIET" != "" ]; then
 BUILDER_OPT="$BUILDER_OPT --quiet"
-fi
-
-if [ -r "./profile.conf" ]; then
-        source ./profile.conf
-        export REGISTRY_URL USING_BUILDX MY_DOCKER_REGISTRY BUILD_PLATFORM TAG_POSTFIX LATEST_TAG MAVEN_BASE_IMAGE TOMCAT_BASE_IMAGE
 fi
 
 #This var allowes us to use another base
